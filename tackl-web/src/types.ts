@@ -1,0 +1,38 @@
+
+// Created the priority tag, I used strings for usability preferences (better than 1 - 5 because they may be subjective)
+type PriorityTag = "urgent" | "high" | "medium" | "low"
+
+// Modularisation, used fore string of ids, represents the tasks that NEED to be completed BEFORE accessing the current task
+type PreRequisite = string[]
+
+type Task = {
+    id: string;
+    name: string;
+    priority: PriorityTag;
+    scheduledOn?: string;
+    deadlineDate: string;
+    prerequisiteTasks: PreRequisite;
+
+}
+
+// Array of five tasks
+const tasksArray: Task[] = [
+     {id: "t1", name:"Brush Teeth", priority: "urgent", scheduledOn: "08/10/2026", deadlineDate:"08/10/2026", prerequisiteTasks: ["t2"]},
+     {id: "t2", name:"Wake Up", priority: "urgent", scheduledOn: "08/10/2026", deadlineDate:"08/10/2026", prerequisiteTasks: []},
+     {id: "t3", name:"Wear clothes Up", priority: "high", deadlineDate:"08/10/2026", prerequisiteTasks: []}
+]
+
+
+
+function readyTASKS(task_array: Task[]): Task[] {
+    return task_array.filter((task) => task.prerequisiteTasks.length === 0)
+}
+
+function prettyPrint(task_object: Task): void {
+    console.log(`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority},${task_object.scheduledOn !== undefined ? ` Scheduled On: ${task_object.scheduledOn},` : ""} Deadline: ${task_object.deadlineDate}`)
+
+}
+
+const answer =  readyTASKS(tasksArray);
+
+answer.forEach(task=>{prettyPrint(task)})

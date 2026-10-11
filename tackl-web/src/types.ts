@@ -10,7 +10,7 @@ type Task = {
     name: string;
     priority: PriorityTag;
     scheduledOn?: string;
-    deadlineDate: string;
+    deadlineDate?: string;
     prerequisiteTasks: PreRequisite;
 
 }
@@ -19,7 +19,9 @@ type Task = {
 const tasksArray: Task[] = [
      {id: "t1", name:"Brush Teeth", priority: "urgent", scheduledOn: "08/10/2026", deadlineDate:"08/10/2026", prerequisiteTasks: ["t2"]},
      {id: "t2", name:"Wake Up", priority: "urgent", scheduledOn: "08/10/2026", deadlineDate:"08/10/2026", prerequisiteTasks: []},
-     {id: "t3", name:"Wear clothes Up", priority: "high", deadlineDate:"08/10/2026", prerequisiteTasks: []}
+     {id: "t3", name:"Wear clothes", priority: "high", deadlineDate:"08/10/2026", prerequisiteTasks: ["t1", "t2"]},
+     {id: "t4", name:"Heave breakie", priority: "high", deadlineDate:"08/10/2026", prerequisiteTasks: []},
+     {id: "t5", name:"Go to school", priority: "high", prerequisiteTasks: []}
 ]
 
 
@@ -29,7 +31,7 @@ function readyTASKS(task_array: Task[]): Task[] {
 }
 
 function prettyPrint(task_object: Task): void {
-    console.log(`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority},${task_object.scheduledOn !== undefined ? ` Scheduled On: ${task_object.scheduledOn},` : ""} Deadline: ${task_object.deadlineDate}`)
+    console.log(`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority}${task_object.scheduledOn !== undefined ? `, Scheduled On: ${task_object.scheduledOn},` : ""}${task_object.deadlineDate !== undefined ? `, Deadline: ${task_object.deadlineDate}` : ""}`)
 
 }
 

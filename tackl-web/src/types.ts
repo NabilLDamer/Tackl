@@ -25,6 +25,11 @@ const tasksArray: Task[] = [
 ]
 
 
+type StructureMaps = {
+    inDegreeMap: Map<string, number>;
+    tasksUnlockedBy: Map<string, string[]>;
+}
+
 
 function readyTASKS(task_array: Task[]): Task[] {
     return task_array.filter((task) => task.prerequisiteTasks.length === 0)
@@ -38,3 +43,44 @@ function prettyPrint(task_object: Task): void {
 const answer =  readyTASKS(tasksArray);
 
 answer.forEach(task=>{prettyPrint(task)})
+
+
+// This function will build the indegree map
+function buildMapsStructures(tasksArray: Task[]): StructureMaps 
+{
+    const inDegreeMap = new Map<string, number>();
+    const prerequisiteMap = new Map<string, string[]>();
+
+
+    // For each task, set the indegree to the length of prerequisites needed
+     tasksArray.forEach((task) => inDegreeMap.set(task.id, task.prerequisiteTasks.length));
+     
+     // Nested array accessing
+     // For each task, access the prerequisite (if the length is greater than 0), and for each prerequisite add to the unlocks that unlock THIS task
+     tasksArray.forEach((task)=> {
+
+
+        task.prerequisiteTasks.forEach((prerequisite => {
+
+            if(!tasksUnlockedBy.has(prerequisite))
+            {
+                tasksUnlockedBy.set(prerequisite, []);
+            }        
+            tasksUnlockedBy.get(prerequisite)?.push(task.id);
+                
+        }))
+            
+        
+     })
+
+    
+    return {inDegreeMap, tasksUnlockedBy};
+
+
+}
+
+const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(tasksArray);
+
+console.log(inDegreeMap);
+
+console.log(tasksUnlockedBy);

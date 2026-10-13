@@ -49,7 +49,7 @@ answer.forEach(task=>{prettyPrint(task)})
 function buildMapsStructures(tasksArray: Task[]): StructureMaps 
 {
     const inDegreeMap = new Map<string, number>();
-    const prerequisiteMap = new Map<string, string[]>();
+    const tasksUnlockedBy = new Map<string, string[]>();
 
 
     // For each task, set the indegree to the length of prerequisites needed

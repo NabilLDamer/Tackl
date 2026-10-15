@@ -2,6 +2,15 @@
 // Created the priority tag, I used strings for usability preferences (better than 1 - 5 because they may be subjective)
 type PriorityTag = "urgent" | "high" | "medium" | "low"
 
+
+// Creating a rank table to translate the tags into numerical values
+const RankTable: Record<PriorityTag, number> = {
+    urgent: 0,
+    high: 1, 
+    medium: 2, 
+    low: 3,
+};
+
 // Modularisation, used fore string of ids, represents the tasks that NEED to be completed BEFORE accessing the current task
 type PreRequisite = string[]
 
@@ -10,21 +19,21 @@ type Task = {
     name: string;
     priority: PriorityTag;
     scheduledOn?: string;
-    deadlineDate?: string;
+    deadlineDate?: string; // ISO 8601 timestamp
     prerequisiteTasks: PreRequisite;
 
 }
 
 // Array of five tasks
 const tasksArray: Task[] = [
-     {id: "t1", name:"Brush Teeth", priority: "urgent", scheduledOn: "08/10/2026", deadlineDate:"08/10/2026", prerequisiteTasks: ["t2"]},
-     {id: "t2", name:"Wake Up", priority: "urgent", scheduledOn: "08/10/2026", deadlineDate:"08/10/2026", prerequisiteTasks: []},
-     {id: "t3", name:"Wear clothes", priority: "high", deadlineDate:"08/10/2026", prerequisiteTasks: ["t1", "t2"]},
-     {id: "t4", name:"Heave breakie", priority: "high", deadlineDate:"08/10/2026", prerequisiteTasks: []},
+     {id: "t1", name:"Brush Teeth", priority: "urgent", scheduledOn: "2026-10-15T14:30:00Z", deadlineDate:"2026-10-15T14:30:00Z", prerequisiteTasks: ["t2"]},
+     {id: "t2", name:"Wake Up", priority: "urgent", scheduledOn: "2026-10-15T14:30:00Z", deadlineDate:"2026-10-15T14:30:00Z", prerequisiteTasks: []},
+     {id: "t3", name:"Wear clothes", priority: "high", deadlineDate:"2026-10-15T14:30:00Z", prerequisiteTasks: ["t1", "t2"]},
+     {id: "t4", name:"Heave breakie", priority: "high", deadlineDate:"2026-10-15T14:30:00Z", prerequisiteTasks: []},
      {id: "t5", name:"Go to school", priority: "high", prerequisiteTasks: []}
 ]
 
-
+// Return type for when building the Maps. 
 type StructureMaps = {
     inDegreeMap: Map<string, number>;
     tasksUnlockedBy: Map<string, string[]>;
@@ -84,3 +93,13 @@ const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(tasksArray);
 console.log(inDegreeMap);
 
 console.log(tasksUnlockedBy);
+
+// Now write a function that returns the indivial rank
+
+function returnRank(tag: PriorityTag): number {
+    return RankTable[tag];
+}
+
+console.log(returnRank("urgent"));
+
+// Now writing the comparator - it takes two items, a & b, and returns negative if a is first, positive if b is first, and 0 if they're the same. 

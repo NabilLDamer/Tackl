@@ -103,3 +103,47 @@ function returnRank(tag: PriorityTag): number {
 console.log(returnRank("urgent"));
 
 // Now writing the comparator - it takes two items, a & b, and returns negative if a is first, positive if b is first, and 0 if they're the same. 
+function compare(taskOne: Task, taskTwo: Task): number
+{
+    const rankOne = returnRank(taskOne.priority);
+    const rankTwo = returnRank(taskTwo.priority);
+
+    if(rankOne < rankTwo)
+    {
+        console.log(`Do ${taskOne} first because its rank is ${rankOne}`);
+        return -1;
+    }
+    else if(rankTwo < rankOne)
+    {
+        console.log(`Do ${taskTwo} first because its rank is ${rankTwo}`);
+        return 1;
+    }
+    else if(rankOne == rankTwo)
+    {
+        // We compare via dates
+        const deadlineDateOne = taskOne?.deadlineDate;
+        const deadlineDateTwo = taskTwo?.deadlineDate;
+
+        if (deadlineDateOne !== undefined)
+        {
+            if(deadlineDateTwo !== undefined)
+            {
+                return deadlineDateOne < deadlineDateTwo ? -1 : +1
+            }
+            else
+            {
+                return -1;
+            }
+        }
+        if (deadlineDateOne === undefined && deadlineDateTwo !== undefined)
+        {
+            return +1;
+        }
+        
+       
+    }
+
+    return 0;
+}
+
+console.log(compare(tasksArray[3], tasksArray[2]));

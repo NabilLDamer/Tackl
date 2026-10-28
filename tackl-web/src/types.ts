@@ -209,7 +209,7 @@ function buildSchedule(task_array: Task[]): Task[]
         
         tasks_to_retrieve.forEach((unlockedTask)=> {
         
-            const old_count = (inDegreeMap.get(unlockedTask.id)) ?? 0;
+            const old_count = (inDegree.get(unlockedTask.id)) ?? 0;
 
             const new_count = old_count - 1;
 
@@ -230,4 +230,20 @@ function buildSchedule(task_array: Task[]): Task[]
 
 }
 
-console.log(buildSchedule(tasksArray));
+// Build a function to pretty pritn a list of tasks
+function prettyPrintList(listOfTasks: Task[]): string[] 
+{
+    const stringTasks: string[] = [];
+
+    listOfTasks.forEach((task)=> 
+        {
+            
+            stringTasks.push(prettyPrint(task))
+        })
+
+    return stringTasks;
+
+    
+}
+console.log("Built Schedule")
+console.log(prettyPrintList(buildSchedule(tasksArray)));

@@ -102,48 +102,72 @@ function returnRank(tag: PriorityTag): number {
 
 console.log(returnRank("urgent"));
 
-// Now writing the comparator - it takes two items, a & b, and returns negative if a is first, positive if b is first, and 0 if they're the same. 
+
+// This is the comparator that we will use for distinguishing between tasks that will come first in the schedule.
+// This ensures we have a correct min heap
+// Notes Rules 3 and 4 re-check conditions that earlier steps already settled. After the “exactly one has a deadline” step, the remaining cases are “both have one” or “neither does”. You can use that knowledge and shorten your conditions. This is the payoff of the decide-or-pass design, since each step can trust the steps above it.
+//  
 function compare(taskOne: Task, taskTwo: Task): number
 {
     const rankOne = returnRank(taskOne.priority);
     const rankTwo = returnRank(taskTwo.priority);
 
-    if(rankOne < rankTwo)
+    if(rankOne<rankTwo)
     {
-        console.log(`Do ${taskOne} first because its rank is ${rankOne}`);
         return -1;
     }
     else if(rankTwo < rankOne)
     {
-        console.log(`Do ${taskTwo} first because its rank is ${rankTwo}`);
         return 1;
     }
-    else if(rankOne == rankTwo)
-    {
-        // We compare via dates
-        const deadlineDateOne = taskOne?.deadlineDate;
-        const deadlineDateTwo = taskTwo?.deadlineDate;
 
-        if (deadlineDateOne !== undefined)
+    // If excatly one has a deadline
+    if(taskOne?.deadlineDate !== undefined && taskTwo?.deadlineDate === undefined)
+    {
+        return -1;
+    }
+    else if(taskOne?.deadlineDate === undefined && taskTwo?.deadlineDate !== undefined)
+    {
+        return 1;
+    }
+
+    // Both have a deadline, and they are not the same
+    if(taskOne?.deadlineDate !== undefined && taskTwo?.deadlineDate !== undefined && taskOne?.deadlineDate !== taskTwo?.deadlineDate)
+    {
+        if(taskOne.deadlineDate < taskTwo.deadlineDate)
         {
-            if(deadlineDateTwo !== undefined)
-            {
-                return deadlineDateOne < deadlineDateTwo ? -1 : +1
-            }
-            else
-            {
-                return -1;
-            }
+            return -1;
         }
-        if (deadlineDateOne === undefined && deadlineDateTwo !== undefined)
+        else if(taskTwo.deadlineDate < taskOne.deadlineDate)
         {
-            return +1;
+            return 1;
         }
-        
-       
+    }
+    // If they have no deadlines, or the same ones, check the id
+    if((taskOne?.deadlineDate === undefined && taskTwo?.deadlineDate === undefined) || (taskOne?.deadlineDate === taskTwo?.deadlineDate))
+    {
+        // Check ID
+        if(taskOne.id < taskTwo.id)
+        {
+            return -1;
+        }
+        else if(taskTwo.id < taskOne.id)
+        {
+            return 1;
+        }
+        else if(taskOne.id === taskTwo.id)
+        {
+            return 0;
+        }
     }
 
     return 0;
 }
 
 console.log(compare(tasksArray[3], tasksArray[2]));
+console.log(compare(tasksArray[2], tasksArray[3]));
+console.log(compare(tasksArray[2], tasksArray[2]));
+
+// Now I need to build the scheduling logic. 
+
+// I need a helper function to retrieve the tasks, since the 

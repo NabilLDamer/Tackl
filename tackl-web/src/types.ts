@@ -36,11 +36,11 @@ const tasksArray: Task[] = [
 // Return type for when building the Maps. 
 type StructureMaps = {
     inDegreeMap: Map<string, number>;
-    tasksUnlockedBy: Map<string, string[]>;
+    tasksUnlockedBy: Map<string, Task[]>;
 }
 
 
-function readyTASKS(task_array: Task[]): Task[] {
+function readyTasks(task_array: Task[]): Task[] {
     return task_array.filter((task) => task.prerequisiteTasks.length === 0)
 }
 
@@ -49,7 +49,7 @@ function prettyPrint(task_object: Task): void {
 
 }
 
-const answer =  readyTASKS(tasksArray);
+const answer =  readyTasks(tasksArray);
 
 answer.forEach(task=>{prettyPrint(task)})
 
@@ -58,7 +58,7 @@ answer.forEach(task=>{prettyPrint(task)})
 function buildMapsStructures(tasksArray: Task[]): StructureMaps 
 {
     const inDegreeMap = new Map<string, number>();
-    const tasksUnlockedBy = new Map<string, string[]>();
+    const tasksUnlockedBy = new Map<string, Task[]>();
 
 
     // For each task, set the indegree to the length of prerequisites needed
@@ -75,7 +75,7 @@ function buildMapsStructures(tasksArray: Task[]): StructureMaps
             {
                 tasksUnlockedBy.set(prerequisite, []);
             }        
-            tasksUnlockedBy.get(prerequisite)?.push(task.id);
+            tasksUnlockedBy.get(prerequisite)?.push(task);
                 
         }))
             
@@ -88,11 +88,11 @@ function buildMapsStructures(tasksArray: Task[]): StructureMaps
 
 }
 
-const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(tasksArray);
+// const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(tasksArray);
 
-console.log(inDegreeMap);
+// console.log(inDegreeMap);
 
-console.log(tasksUnlockedBy);
+// console.log(tasksUnlockedBy);
 
 // Now write a function that returns the indivial rank
 
@@ -170,4 +170,64 @@ console.log(compare(tasksArray[2], tasksArray[2]));
 
 // Now I need to build the scheduling logic. 
 
-// I need a helper function to retrieve the tasks, since the 
+function buildSchedule(task_array: Task[]): Task[]
+{
+    // Validate the input
+
+    // Build the maps and indegree
+    const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(task_array);
+
+    // Need a copy of indegree 
+    const inDegree = new Map([...inDegreeMap]); // Deep copy using the spread operator
+
+    // Get the ready tasks
+    const ready = readyTasks(task_array);
+
+    // Define the schedule
+    const schedule: Task[] = [];
+
+    // While ready is not empty
+    while (ready.length !== 0)
+    {
+        // Get the ready tasks
+        ready.sort(compare); // Give the rule to the sort by the preexisting function that I defined. 
+
+        const current = ready.shift(); // Use shift to get the first item
+
+        if (current === undefined)
+        {
+            break; // This implies we have no task, and fixes the narrowness problem I was facing. 
+        }
+        schedule.push(current);
+
+        
+
+
+        const tasks_to_retrieve = tasksUnlockedBy.get(current.id) ?? [];
+        
+        
+        
+        tasks_to_retrieve.forEach((unlockedTask)=> {
+        
+            const old_count = (inDegreeMap.get(unlockedTask.id)) ?? 0;
+
+            const new_count = old_count - 1;
+
+            inDegree.set(unlockedTask.id, new_count);
+
+            // If there are no more incoming tasks, add this task to ready
+            if(new_count === 0)
+            {
+                ready.push(unlockedTask);
+            }
+
+        })
+
+
+    }
+
+    return schedule;
+
+}
+
+console.log(buildSchedule(tasksArray));

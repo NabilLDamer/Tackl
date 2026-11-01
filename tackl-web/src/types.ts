@@ -49,10 +49,6 @@ function prettyPrint(task_object: Task): void {
 
 }
 
-const answer =  readyTasks(tasksArray);
-
-answer.forEach(task=>{prettyPrint(task)})
-
 
 // This function will build the indegree map
 function buildMapsStructures(tasksArray: Task[]): StructureMaps 
@@ -88,19 +84,12 @@ function buildMapsStructures(tasksArray: Task[]): StructureMaps
 
 }
 
-// const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(tasksArray);
-
-// console.log(inDegreeMap);
-
-// console.log(tasksUnlockedBy);
 
 // Now write a function that returns the indivial rank
 
 function returnRank(tag: PriorityTag): number {
     return RankTable[tag];
 }
-
-console.log(returnRank("urgent"));
 
 
 // This is the comparator that we will use for distinguishing between tasks that will come first in the schedule.
@@ -164,15 +153,13 @@ function compare(taskOne: Task, taskTwo: Task): number
     return 0;
 }
 
-console.log(compare(tasksArray[3], tasksArray[2]));
-console.log(compare(tasksArray[2], tasksArray[3]));
-console.log(compare(tasksArray[2], tasksArray[2]));
-
 // Now I need to build the scheduling logic. 
-
+// Based on Kahn's algorithm
 function buildSchedule(task_array: Task[]): Task[]
 {
     // Validate the input
+
+        // I need to ensure that tasks with same id's valid entries for the deadline dates and scheduledon dates, ensure that there is something in there, no cycles, etc. 
 
     // Build the maps and indegree
     const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(task_array);

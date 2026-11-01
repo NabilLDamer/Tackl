@@ -1,3 +1,13 @@
+import type { Task, PriorityTag, StructureMaps } from "./types";
+
+
+// Creating a rank table to translate the tags into numerical values
+const RankTable: Record<PriorityTag, number> = {
+    urgent: 0,
+    high: 1, 
+    medium: 2, 
+    low: 3,
+};
 
 // This function will build the indegree map
 function buildMapsStructures(tasksArray: Task[]): StructureMaps 
@@ -104,7 +114,7 @@ function compare(taskOne: Task, taskTwo: Task): number
 
 // Now I need to build the scheduling logic. 
 // Based on Kahn's algorithm
-function buildSchedule(task_array: Task[]): Task[]
+export function buildSchedule(task_array: Task[]): Task[]
 {
     // Validate the input
 

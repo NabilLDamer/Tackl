@@ -13,6 +13,7 @@ export type Task = {
     scheduledOn?: string;
     deadlineDate?: string; // ISO 8601 timestamp
     prerequisiteTasks: PreRequisite;
+    completed: boolean;
 
 }
 

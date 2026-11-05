@@ -114,6 +114,8 @@ function compare(taskOne: Task, taskTwo: Task): number
 
 // Now I need to build the scheduling logic. 
 // Based on Kahn's algorithm
+
+// Once we can toggle complete, we need to accomodate here
 export function buildSchedule(task_array: Task[]): Task[]
 {
     // Validate the input
@@ -146,12 +148,7 @@ export function buildSchedule(task_array: Task[]): Task[]
         }
         schedule.push(current);
 
-        
-
-
         const tasks_to_retrieve = tasksUnlockedBy.get(current.id) ?? [];
-        
-        
         
         tasks_to_retrieve.forEach((unlockedTask)=> {
         
@@ -194,7 +191,7 @@ function prettyPrintList(listOfTasks: Task[]): string[]
 
 
 function readyTasks(task_array: Task[]): Task[] {
-    return task_array.filter((task) => task.prerequisiteTasks.length === 0)
+    return task_array.filter((task) => task.prerequisiteTasks.length === 0 && task.completed === false)
 }
 
 function prettyPrint(task_object: Task): void {

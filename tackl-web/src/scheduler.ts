@@ -194,7 +194,7 @@ function readyTasks(task_array: Task[]): Task[] {
     return task_array.filter((task) => task.prerequisiteTasks.length === 0 && task.completed === false)
 }
 
-function prettyPrint(task_object: Task): void {
-    console.log(`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority}${task_object.scheduledOn !== undefined ? `, Scheduled On: ${task_object.scheduledOn},` : ""}${task_object.deadlineDate !== undefined ? `, Deadline: ${task_object.deadlineDate}` : ""}`)
+function prettyPrint(task_object: Task): string {
+    return (`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority}${task_object.scheduledOn !== undefined ? `, Scheduled On: ${task_object.scheduledOn},` : ""}${task_object.deadlineDate !== undefined ? `, Deadline: ${task_object.deadlineDate}` : ""}`)
 
 }

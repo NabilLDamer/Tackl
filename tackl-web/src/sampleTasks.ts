@@ -7,3 +7,6 @@ export const sampleTasksArray: Task[] = [
      {id: "t4", name:"Have breakie", priority: "high", deadlineDate:"2026-10-15T14:30:00Z", prerequisiteTasks: [], completed: false},
      {id: "t5", name:"Go to school", priority: "high", prerequisiteTasks: [], completed: false}
 ]
+
+export const sampleTasksArray2: Task[] = [
+];

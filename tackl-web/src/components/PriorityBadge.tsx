@@ -1,3 +1,4 @@
+import type { JSX } from "react/jsx-runtime";
 import type {PriorityTag} from "../types";
 
 

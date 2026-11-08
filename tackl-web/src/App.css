@@ -5,6 +5,7 @@
   --yellow-colour: #FFD93D;
   --blue-colour: #8FB0FF;
   --mint-colour: #7BE0B0;
+  --white-colour: #FFFFFF;
 }
 
 
@@ -16,6 +17,42 @@
   align-items: center;
   padding: 1rem;
   border-radius: 0.5rem;
-  border: 1px solid var(--ink-colour);
+  border: 3px solid var(--ink-colour);
   box-shadow: 6px 6px 0 var(--ink-colour);
+  gap: 0.5rem;
+  margin: 0.65rem;
+}
+
+.schedule-item__number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 3px solid var(--ink-colour);
+  font-weight: bold;
+}
+
+.circle_number{
+  width: 75px;
+  height: 75px;
+  background-color: var(--white-colour);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  border: 3px solid var(--ink-colour);
+}
+
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bold_title {
+  font-weight: bold;
+  font-size: 1.2rem;
 }

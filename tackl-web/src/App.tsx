@@ -1,8 +1,9 @@
 import { buildSchedule } from "./scheduler";
 import {sampleTasksArray} from "./sampleTasks";
-import {sampleTasksArray2} from "./sampleTasks";
+// import {sampleTasksArray2} from "./sampleTasks";
 import {ScheduleDisplay} from "./components/ScheduleList";
 
+import "./App.css";
 
 console.log("Vite");
 console.log(sampleTasksArray)
@@ -14,7 +15,7 @@ export default function App()
 {
     const schedule= buildSchedule(sampleTasksArray);
 
-    return <div>
+    return (<div>
         <h1>
             Schedule
         </h1>
@@ -31,5 +32,18 @@ export default function App()
             </ol>
         }
         </div>
-    </div>;
+
+
+
+
+        <div>
+
+        <div className="schedule-item-card">
+            <li>Sample Tasks</li>
+        </div>
+
+
+
+        </div>
+    </div>);
 }            

@@ -10,7 +10,7 @@
 
 
 .schedule-item-card {
-  background-color: var(--pink-colour);
+  /* background-color: var(--pink-colour); */
   color: var(--ink-colour);
   display: flex;
   flex-direction: column;

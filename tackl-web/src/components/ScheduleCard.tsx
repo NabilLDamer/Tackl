@@ -1,7 +1,7 @@
 import type { JSX } from "react/jsx-runtime";
 import "../App.css";
 import type { PriorityTag, Task } from "../types";
-import { PriorityBadge } from "./PriorityBadge";
+import { Tag } from "./Tag";
 import { getBackgroundColor } from "./helpers/BackGroundColourHelper";
 type ScheduleCardProps = {
     task: Task;
@@ -14,19 +14,32 @@ type ScheduleCardProps = {
 
 export function ScheduleCard({task, order_number, priority_tag}: ScheduleCardProps): JSX.Element
 {
+    // Declaring constants here for easier and cleaner access to the task properties
+        const deadlineLabel = task.deadlineDate
+        ? `Due ${new Date(task.deadlineDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`
+        : "No deadline";
+
+        const descLabel = task.description ? task.description : "No description";
+
+        const prerequisiteLabel = task.prerequisiteTasks.length > 0 ? `Waiting on ${task.prerequisiteTasks.length > 1 ? `${task.prerequisiteTasks.length} tasks` : `1 task`}` : "Nothing blocks it";
+
+        const waitingOnValue = task.prerequisiteTasks.length > 0;
     return (
         <div className="schedule-item-card" style={{ backgroundColor: getBackgroundColor({ PriorityTag: priority_tag }) }}>
             <div className="row">
                 <div className="circle_number">
-                    <p className="bold_title" style={{ color: "var(--ink-colour)"}}>{order_number}</p>
+                    <p className="bold_title" style={{ color: "var(--ink-colour)", fontSize: "2rem" }}>{order_number}</p>
                 </div>
+                
                 <div>
                     <div className="row">
-                        <p className="bold_title">{task.name}</p>
-                        <p><PriorityBadge priority={task.priority} /></p>
-                        <p>{task.deadlineDate ? new Date(task.deadlineDate).toLocaleString() : "No deadline"}</p>
+                        <Tag label={task.priority} />
+                        <Tag label={deadlineLabel} />
+                        <Tag label={prerequisiteLabel} waitingOn={waitingOnValue} />
                     </div>
-                </div>    
+                    <p className="task-title">{task.name}</p>
+                    <p className="description">{descLabel}</p>
+                </div>
 
             </div>
             </div>

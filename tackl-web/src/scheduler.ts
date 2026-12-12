@@ -198,3 +198,7 @@ function prettyPrint(task_object: Task): string {
     return (`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority}${task_object.scheduledOn !== undefined ? `, Scheduled On: ${task_object.scheduledOn},` : ""}${task_object.deadlineDate !== undefined ? `, Deadline: ${task_object.deadlineDate}` : ""}`)
 
 }
+
+function returnPrerequisiteTasks(task_object: Task): number {
+    return task_object.prerequisiteTasks.length;
+}

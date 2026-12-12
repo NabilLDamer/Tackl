@@ -10,6 +10,7 @@ export type Task = {
     id: string;
     name: string;
     priority: PriorityTag;
+    description?: string;
     scheduledOn?: string;
     deadlineDate?: string; // ISO 8601 timestamp
     prerequisiteTasks: PreRequisite;

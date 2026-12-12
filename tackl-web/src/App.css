@@ -40,8 +40,9 @@
   background-color: var(--white-colour);
   border-radius: 50%;
   display: flex;
-  justify-content: center;
   border: 3px solid var(--ink-colour);
+  justify-content: center; /*left right*/
+  align-items: center; /*top bottom*/
 }
 
 
@@ -55,4 +56,38 @@
 .bold_title {
   font-weight: bold;
   font-size: 1.2rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 2fr 1fr; 
+  gap: 2rem;
+  align-items: start;
+  padding: 0 2rem;
+}
+
+.tag {
+  border: 2px solid var(--ink-colour); /*Outline color*/
+  border-radius: 4px; /* Rounded corners */
+  background: var(--white-colour); /* Background color */
+  padding: 2px 8px; /* Padding */
+  font-size: 0.7rem; /* Font size */
+  font-weight: bold; /* Font weight */
+  text-transform: uppercase; /* Uppercase text urgent -> URGENT*/
+  font-family: 'Space Mono', monospace; /* Font family */
+}
+
+.tag--waiting{
+  border-style: dashed; /* Dashed border for waiting on tasks */
+  background: transparent; /* Transparent background for waiting on tasks */
+}
+
+.task-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.header {
+    font-family: 'Space Mono', monospace; /* Font family */
+
 }

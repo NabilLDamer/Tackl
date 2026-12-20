@@ -6,6 +6,7 @@
   --blue-colour: #8FB0FF;
   --mint-colour: #7BE0B0;
   --white-colour: #FFFFFF;
+  --black-colour: #000000;
 }
 
 
@@ -53,6 +54,13 @@
   gap: 0.5rem;
 }
 
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .bold_title {
   font-weight: bold;
   font-size: 1.2rem;
@@ -90,4 +98,17 @@
 .header {
     font-family: 'Space Mono', monospace; /* Font family */
 
+}
+
+.schedule-item-card--button {
+  /* background-color: var(--pink-colour); */
+  color: var(--ink-colour);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 3px solid var(--ink-colour);
+  gap: 0.5rem;
+  margin: 0.65rem;
 }

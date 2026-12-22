@@ -4,7 +4,7 @@ import {sampleTasksArray} from "./sampleTasks";
 import {ScheduleDisplay} from "./components/ScheduleList";
 
 import "./App.css";
-import { Card } from "./components/helpers/Card";
+// import { Card } from "./components/helpers/Card";
 import { Form } from "./components/Form";
 
 console.log("Vite");
@@ -41,7 +41,7 @@ export default function App()
                 </section>
 
                 <aside>
-                    <Form colour="--mint-colour"/>
+                    <Form colour="--mint-colour" schedule={schedule}/>
     
 
                 </aside>

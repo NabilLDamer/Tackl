@@ -1,6 +1,5 @@
-import React, { type JSX } from "react";
+import { type JSX } from "react";
 import type { Task } from "../types";
-// import { ScheduleItem } from "./ScheduleItem";
 import { ScheduleCard } from "./ScheduleCard";
 
 type ScheduleDisplayProps = {
@@ -10,7 +9,8 @@ type ScheduleDisplayProps = {
 
 export function ScheduleDisplay({order_number, task}: ScheduleDisplayProps) : JSX.Element
 {
-    return (   <div>
+    return (   
+        <div>
             <ScheduleCard task={task} order_number={order_number} priority_tag={task.priority} />
         </div>
     )

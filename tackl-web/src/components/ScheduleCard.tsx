@@ -26,6 +26,7 @@ export function ScheduleCard({task, order_number, priority_tag}: ScheduleCardPro
         const waitingOnValue = task.prerequisiteTasks.length > 0;
     return (
         <div className="schedule-item-card" style={{ backgroundColor: getBackgroundColor({ PriorityTag: priority_tag }) }}>
+            {order_number === 1 && <div className="tape"></div>}
             <div className="row">
                 <div className="circle_number">
                     <p className="bold_title" style={{ color: "var(--ink-colour)", fontSize: "2rem" }}>{order_number}</p>

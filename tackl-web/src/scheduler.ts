@@ -173,32 +173,29 @@ export function buildSchedule(task_array: Task[]): Task[]
 
 }
 
-// Build a function to pretty pritn a list of tasks
-function prettyPrintList(listOfTasks: Task[]): string[] 
-{
-    const stringTasks: string[] = [];
+// // Build a function to pretty pritn a list of tasks
+// function prettyPrintList(listOfTasks: Task[]): string[] 
+// {
+//     const stringTasks: string[] = [];
 
-    listOfTasks.forEach((task)=> 
-        {
+//     listOfTasks.forEach((task)=> 
+//         {
             
-            stringTasks.push(prettyPrint(task))
-        })
+//             stringTasks.push(prettyPrint(task))
+//         })
 
-    return stringTasks;
+//     return stringTasks;
 
     
-}
+// }
 
 
 function readyTasks(task_array: Task[]): Task[] {
     return task_array.filter((task) => task.prerequisiteTasks.length === 0 && task.completed === false)
 }
 
-function prettyPrint(task_object: Task): string {
-    return (`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority}${task_object.scheduledOn !== undefined ? `, Scheduled On: ${task_object.scheduledOn},` : ""}${task_object.deadlineDate !== undefined ? `, Deadline: ${task_object.deadlineDate}` : ""}`)
+// function prettyPrint(task_object: Task): string {
+//     return (`ID: ${task_object.id}, Name: ${task_object.name}, Priority: ${task_object.priority}${task_object.scheduledOn !== undefined ? `, Scheduled On: ${task_object.scheduledOn},` : ""}${task_object.deadlineDate !== undefined ? `, Deadline: ${task_object.deadlineDate}` : ""}`)
 
-}
+// }
 
-function returnPrerequisiteTasks(task_object: Task): number {
-    return task_object.prerequisiteTasks.length;
-}

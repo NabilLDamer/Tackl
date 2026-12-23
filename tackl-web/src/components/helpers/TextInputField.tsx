@@ -1,13 +1,24 @@
 import type { JSX } from "react/jsx-runtime";
 
 type TextInputFieldProps = {
+    id? : string;
     placeholder?: string;
+    value?: string;
+    onChange?: (value: string) => void;
+    width?: number | string;
 };
 
 export default function TextInputField(props: TextInputFieldProps): JSX.Element {
     return (
-        <div>
-            <input type="text" placeholder={props.placeholder} className="text-input" />
+        <div style={{ width: props.width }}>
+            <input 
+                id={props.id} 
+                type="text" 
+                placeholder={props.placeholder} 
+                className="text-input" 
+                value={props.value}
+                onChange={(e) => props.onChange?.(e.target.value)}
+            />
         </div>
 
     );

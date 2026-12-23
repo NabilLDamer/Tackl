@@ -2,10 +2,13 @@ import { buildSchedule } from "./scheduler";
 import {sampleTasksArray} from "./sampleTasks";
 // import {sampleTasksArray2} from "./sampleTasks";
 import {ScheduleDisplay} from "./components/ScheduleList";
+import { useState } from "react";
+import type { Task } from "./types";
 
 import "./App.css";
 // import { Card } from "./components/helpers/Card";
 import { Form } from "./components/Form";
+import { Card } from "./components/helpers/Card";
 
 console.log("Vite");
 console.log(sampleTasksArray)
@@ -14,8 +17,14 @@ console.log("Built schedule")
 
 
 export default function App()
-{
-    const schedule= buildSchedule(sampleTasksArray);
+{    
+    const [tasks, setTasks] = useState<Task[]>(sampleTasksArray);
+    const schedule= buildSchedule(tasks);
+
+    function handleAddTask(newTask: Task) {
+        setTasks([...tasks, newTask]);
+    }
+
 
     return (
     <div>
@@ -26,7 +35,6 @@ export default function App()
                 <h2 className="header">Your to-do list, but it knows that you cannot wear clothes before you wake up.</h2>
             
             </div>
-
 
             <main className="board">
                 <section>
@@ -41,9 +49,10 @@ export default function App()
                 </section>
 
                 <aside>
-                    <Form colour="--mint-colour" schedule={schedule}/>
-    
+                    <Form colour="--mint-colour" schedule={schedule} onAddTask={handleAddTask}/>
+                    
 
+                    <Card text="This is a sample card" colour="--white-colour" />
                 </aside>
                 
             </main>

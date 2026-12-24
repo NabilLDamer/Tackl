@@ -1,20 +1,33 @@
-import type { JSX } from "react/jsx-runtime";
+import type { CSSProperties, JSX, ReactNode } from "react";
 
 
 type ButtonProps ={
     text: string;
-    colour: string;
+    icon?: ReactNode;          // shown before the text
+    colour: string;            // text colour
+    buttonColour: string;      // background colour
     onClick: () => void;
-    buttonColour: string;
-    style?: React.CSSProperties | React.ClassAttributes<HTMLDivElement>;
+    className?: string;
+    selected?: boolean;
+    style?: CSSProperties;
 }
 
 
-export function Button({text, colour, onClick, buttonColour, style}: ButtonProps): JSX.Element
+export function Button({text, icon, colour, buttonColour, onClick, className = "schedule-item-card--button", selected, style}: ButtonProps): JSX.Element
 {
+    // line up the icon and text side by side, only when there is an icon
+    const iconLayout: CSSProperties = icon ? { display: "inline-flex", flexDirection: "row", alignItems: "center", gap: "0.4rem" } : {};
+
     return (
-        <div className="schedule-item-card--button" style={{ backgroundColor: `var(${buttonColour})`, cursor: "pointer", ...style }} onClick={onClick}>
-            <text style={{ color: `var(${colour})` }}>{text}</text>
-        </div>
+        <button
+            type="button"
+            className={className}
+            style={{ color: `var(${colour})`, backgroundColor: `var(${buttonColour})`, cursor: "pointer", ...iconLayout, ...style }}
+            aria-pressed={selected}
+            onClick={onClick}
+        >
+            {icon}
+            {text}
+        </button>
     )
 }

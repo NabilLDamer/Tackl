@@ -12,6 +12,7 @@ export function ScheduleDisplay({order_number, task}: ScheduleDisplayProps) : JS
     return (   
         <div>
             <ScheduleCard task={task} order_number={order_number} priority_tag={task.priority} />
+            
         </div>
     )
 }

@@ -57,17 +57,11 @@ export function Form(props: FormProps): JSX.Element
                         <p style={{fontFamily: "Space Mono", fontSize: "1.25rem", fontWeight: "bold"}}>How big a deal?</p>
                         <div className="row" style={{gap: "0.5rem", marginTop: "0.5rem"}}>
                             
-                            <Button text="Urgent" colour="--ink-colour" onClick={setPriority.bind(null, "urgent")} buttonColour="--pink-colour" />    
+                            <Card text="Urgent" colour="--pink-colour"   selected={priority === "urgent"} onClick={() => setPriority("urgent")} />
+                            <Card text="High" colour="--yellow-colour" selected={priority === "high"} onClick={() => setPriority("high")} />
+                            <Card text="Medium" colour="--blue-colour" selected={priority === "medium"} onClick={() => setPriority("medium")} />
+                            <Card text="Low" colour="--white-colour" selected={priority === "low"} onClick={() => setPriority("low")} />
 
-                            <button onClick={() => setPriority("high")}>
-                                <Card text="High" colour="--yellow-colour"/>
-                            </button>
-                            <button onClick={() => setPriority("medium")}>
-                                <Card text="Medium" colour="--blue-colour"/>
-                            </button>
-                            <button onClick={() => setPriority("low")}>
-                                <Card text="Low" colour="--white-colour"/>
-                            </button>
                         </div>
                     </div>
 
@@ -88,8 +82,6 @@ export function Form(props: FormProps): JSX.Element
 
                         <DisplayTopThreeTasks tasks={props.schedule} />
 
-
-
                     </div>
 
                     <div style={{display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: "flex-start", width: "100%"}}>
@@ -107,11 +99,6 @@ export function Form(props: FormProps): JSX.Element
                         <Button text="Add to Board" colour="--white-colour" onClick={handleAdd} buttonColour="--black-colour"/>    
                     </div>
             </div>
-        
-        
-        
-        
-        
         
         </div>
     )

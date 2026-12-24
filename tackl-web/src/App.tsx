@@ -42,6 +42,7 @@ export default function App()
                         
                         schedule.map((task, index) => (
                             <ScheduleDisplay key={task.id} task={task} order_number={index + 1} />
+                        
                         ))
                         
                     )}

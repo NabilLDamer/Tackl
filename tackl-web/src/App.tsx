@@ -41,7 +41,7 @@ export default function App()
                     {schedule.length === 0 ? (<p>No tasks scheduled</p>) : (
                         
                         schedule.map((task, index) => (
-                            <ScheduleDisplay key={task.id} task={task} order_number={index + 1} />
+                            <ScheduleDisplay key={task.id} task={task} order_number={index + 1} unlocks={schedule.filter((t) => t.prerequisiteTasks.includes(task.id)).map((t) => t.name)} />
                         
                         ))
                         
@@ -53,7 +53,7 @@ export default function App()
                     <Form colour="--mint-colour" schedule={schedule} onAddTask={handleAddTask}/>
                     
 
-                    <Card text="This is a sample card" colour="--white-colour" />
+                    <Card text="Peeled Off" colour="--white-colour" />
                 </aside>
                 
             </main>

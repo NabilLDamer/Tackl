@@ -195,3 +195,21 @@
   align-items: flex-start;
   gap: 0.6rem;               /* between tags, title, description, button */
 }
+
+.schedule-item-card--locked {
+  background-image: repeating-linear-gradient(
+    135deg, /* The angle */
+    rgba(255,255,255,0.35) 0 14px, /* White stripes */
+    transparent 14px 28px
+  );
+}
+
+.connector {
+  margin-left: 3rem;                         /* move the line in from the edge */
+  padding: 0.75rem 1rem;                     /* sets the line's height and text gap */
+  border-left: 6px solid var(--ink-colour);  /* the line */
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 4px;
+}

@@ -21,3 +21,7 @@ export function PencilIcon(): JSX.Element {
 export function BinIcon(): JSX.Element {
     return <Icon><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" /></Icon>;
 }
+
+export function LockIcon(): JSX.Element {
+    return <Icon><path d="M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V7a4 4 0 0 1 8 0v4" /></Icon>;
+}

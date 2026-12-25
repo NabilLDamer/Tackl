@@ -4,7 +4,7 @@ import type { PriorityTag, Task } from "../types";
 import { Tag } from "./Tag";
 import { getBackgroundColor } from "./helpers/BackGroundColourHelper";
 import { Card } from "./helpers/Card";
-import { BinIcon, CheckIcon, PencilIcon } from "./helpers/Icons";
+import { BinIcon, CheckIcon, LockIcon, PencilIcon } from "./helpers/Icons";
 type ScheduleCardProps = {
     task: Task;
     order_number: number; 
@@ -28,7 +28,10 @@ export function ScheduleCard({task, order_number, priority_tag}: ScheduleCardPro
         const waitingOnValue = task.prerequisiteTasks.length > 0;
 
     return (
-        <div className="schedule-item-card schedule-item-card--task" style={{ backgroundColor: getBackgroundColor({ PriorityTag: priority_tag })}}>
+        <div  className={waitingOnValue
+                ? "schedule-item-card schedule-item-card--task schedule-item-card--locked"
+                : "schedule-item-card schedule-item-card--task"}
+            style={{ backgroundColor: getBackgroundColor({ PriorityTag: priority_tag }) }} >
             {order_number === 1 && <div className="tape"></div>}
             <div className="row">
                 <div className="circle_number">
@@ -44,7 +47,7 @@ export function ScheduleCard({task, order_number, priority_tag}: ScheduleCardPro
                     <p className="task-title">{task.name}</p>
                     <p className="description">{descLabel}</p>
                     <div className="row">
-                        <Card text="Done" icon={<CheckIcon />} colour="--black-colour" textColour="--white-colour" onClick={()=>{}} />
+                        <Card text={waitingOnValue ? `Locked until ${task.prerequisiteTasks.length} tasks are done` : "Done"} icon={waitingOnValue ? <LockIcon/> : <CheckIcon />} colour="--black-colour" textColour="--white-colour" onClick={()=>{}} />
                         <Card text="Edit" icon={<PencilIcon />} colour="--white-colour" onClick={()=>{}} />
                         <Card text="Delete" icon={<BinIcon />} colour="--white-colour" onClick={()=>{}} />
                     </div>

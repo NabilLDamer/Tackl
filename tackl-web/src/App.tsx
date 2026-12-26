@@ -25,6 +25,15 @@ export default function App()
         setTasks([...tasks, newTask]);
     }
 
+    function handleDone(id:string)
+    {
+        setTasks(tasks.map((t)=> (t.id === id ? { ...t, completed: true } : t)));
+    }
+
+    function handleDelete(id:string)
+    {
+        setTasks(tasks.filter((t) => t.id !== id));
+    }
 
     return (
     <div>
@@ -41,7 +50,7 @@ export default function App()
                     {schedule.length === 0 ? (<p>No tasks scheduled</p>) : (
                         
                         schedule.map((task, index) => (
-                            <ScheduleDisplay key={task.id} task={task} order_number={index + 1} unlocks={schedule.filter((t) => t.prerequisiteTasks.includes(task.id)).map((t) => t.name)} />
+                            <ScheduleDisplay key={task.id} task={task} order_number={index + 1} unlocks={schedule.filter((t) => t.prerequisiteTasks.includes(task.id)).map((t) => t.name)} onDone={handleDone} onDelete={handleDelete}/>
                         
                         ))
                         

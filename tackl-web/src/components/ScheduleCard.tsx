@@ -9,12 +9,14 @@ type ScheduleCardProps = {
     task: Task;
     order_number: number; 
     priority_tag: PriorityTag
+    onDone: (id:string)=> void;
+    onDelete: (id:string) => void;
 };
 
 
 //Rework priority badge to tell us what the background of the card should be; that way we can ensure dynamic styling of the card based on priority.
 
-export function ScheduleCard({task, order_number, priority_tag}: ScheduleCardProps): JSX.Element
+export function ScheduleCard({task, order_number, priority_tag, onDone, onDelete}: ScheduleCardProps): JSX.Element
 {
     // Declaring constants here for easier and cleaner access to the task properties
         const deadlineLabel = task.deadlineDate
@@ -47,9 +49,9 @@ export function ScheduleCard({task, order_number, priority_tag}: ScheduleCardPro
                     <p className="task-title">{task.name}</p>
                     <p className="description">{descLabel}</p>
                     <div className="row">
-                        <Card text={waitingOnValue ? `Locked until ${task.prerequisiteTasks.length} tasks are done` : "Done"} icon={waitingOnValue ? <LockIcon/> : <CheckIcon />} colour="--black-colour" textColour="--white-colour" onClick={()=>{}} />
+                        <Card text={waitingOnValue ? `Locked until ${task.prerequisiteTasks.length} tasks are done` : "Done"} icon={waitingOnValue ? <LockIcon/> : <CheckIcon />} colour="--black-colour" textColour="--white-colour" onClick={() => { if (!waitingOnValue) onDone(task.id)}}/>
                         <Card text="Edit" icon={<PencilIcon />} colour="--white-colour" onClick={()=>{}} />
-                        <Card text="Delete" icon={<BinIcon />} colour="--white-colour" onClick={()=>{}} />
+                        <Card text="Delete" icon={<BinIcon />} colour="--white-colour" onClick={()=> onDelete(task.id)} />
                     </div>
                 </div>
 

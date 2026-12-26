@@ -116,11 +116,22 @@ function compare(taskOne: Task, taskTwo: Task): number
 // Based on Kahn's algorithm
 
 // Once we can toggle complete, we need to accomodate here
-export function buildSchedule(task_array: Task[]): Task[]
+export function buildSchedule(allTasks: Task[]): Task[]
 {
     // Validate the input
 
         // I need to ensure that tasks with same id's valid entries for the deadline dates and scheduledon dates, ensure that there is something in there, no cycles, etc. 
+
+
+    const unfinished = allTasks.filter((t)=> !t.completed);
+    const unfinishedIds = new Set(unfinished.map((t) => t.id));
+
+    const task_array = unfinished.map((t) => ({
+        ...t, 
+        prerequisiteTasks: t.prerequisiteTasks.filter((id) => unfinishedIds.has(id))
+    }));
+
+
 
     // Build the maps and indegree
     const {inDegreeMap, tasksUnlockedBy } = buildMapsStructures(task_array);

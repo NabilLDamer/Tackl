@@ -8,6 +8,7 @@ import { useState } from "react";
 import type { PriorityTag } from "../types";
 
 import { formatDate } from "./helpers/dateFunction";
+import { DisplayAllTasks } from "./helpers/DisplayAllTasks";
 
 type FormProps = {
     colour: string;
@@ -22,6 +23,7 @@ export function Form(props: FormProps): JSX.Element
     const [dueDate, setDueDate] = useState("");
     const [description, setDescription] = useState("");
     const [priority, setPriority] = useState<PriorityTag>("urgent");
+    const [showAll, setShowAll] = useState<boolean>(false)
     
     function handleAdd() {
         if (name.trim() !== "") 
@@ -76,15 +78,22 @@ export function Form(props: FormProps): JSX.Element
 
                     </div>
 
-                    <div>
+                    <div style={{ width: "100%", position: "relative" }}>
+                        <div className="row" style={{ justifyContent: "space-between", padding: "5px" }}>
+                            <p style={{fontFamily: "Space Mono", fontSize: "1.25rem", fontWeight: "bold"}}>Needs First?</p>
+                            <Button text={showAll ? "Close" : "Load more"} className="chip" colour="--ink-colour" buttonColour="--white-colour" onClick={() => setShowAll(!showAll)} />
+                        </div>
 
-                        <p style={{fontFamily: "Space Mono", fontSize: "1.25rem", fontWeight: "bold"}}>Needs First?</p>
+                        <DisplayTopThreeTasks tasks={props.schedule.slice(0, 3)} />
 
-                        <DisplayTopThreeTasks tasks={props.schedule} />
-
+                        {showAll && (
+                            <div className="overlay">
+                                <DisplayAllTasks tasks={props.schedule} />
+                            </div>
+                        )}
                     </div>
 
-                    <div style={{display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: "flex-start", width: "100%"}}>
+                    <div style={{display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: "flex-start", width: "100%", padding: "10px"}}>
 
 
                         <p style={{fontFamily: "Space Mono", fontSize: "1.25rem", fontWeight: "bold"}}>Description</p>

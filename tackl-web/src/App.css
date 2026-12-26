@@ -7,6 +7,7 @@
   --mint-colour: #7BE0B0;
   --white-colour: #FFFFFF;
   --black-colour: #000000;
+  --transparent-colour: 'rgba(52, 52, 52, alpha)'
 }
 
 
@@ -118,7 +119,7 @@
 
 .chip-row {
   display: flex;
-  flex-direction: wrap;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.5rem; /* Margin top */
 }
@@ -212,4 +213,21 @@
   font-size: 0.75rem;
   font-weight: bold;
   border-radius: 4px;
+}
+
+.overlay {
+  position: absolute;
+  top: 100%;          /* start at the bottom edge of the parent */
+  left: 0;
+  right: 0;           /* left + right = same width as the parent */
+  z-index: 10;        /* sit above the fields below */
+
+  background: var(--white-colour);
+  border: 3px solid var(--ink-colour);
+  border-radius: 0.5rem;
+  box-shadow: 4px 4px 0 var(--ink-colour);
+  padding: 0.75rem;
+
+  max-height: 12rem;  /* stop it growing forever */
+  overflow-y: auto;   /* scroll instead */
 }

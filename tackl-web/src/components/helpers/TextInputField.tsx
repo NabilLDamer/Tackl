@@ -6,6 +6,7 @@ type TextInputFieldProps = {
     value?: string;
     onChange?: (value: string) => void;
     width?: number | string;
+    type?: "text" | "date";
 };
 
 export default function TextInputField(props: TextInputFieldProps): JSX.Element {
@@ -13,7 +14,7 @@ export default function TextInputField(props: TextInputFieldProps): JSX.Element 
         <div style={{ width: props.width }}>
             <input 
                 id={props.id} 
-                type="text" 
+                type={props.type ?? "text"}
                 placeholder={props.placeholder} 
                 className="text-input" 
                 value={props.value}

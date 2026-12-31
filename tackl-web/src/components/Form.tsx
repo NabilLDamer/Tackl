@@ -3,12 +3,12 @@ import { Card } from "./helpers/Card";
 import { Button } from "./helpers/Button";
 import TextInputField from "./helpers/TextInputField";
 import type { Task } from "../types";
-import { DisplayTopThreeTasks } from "./helpers/DisplayTopThreeTasks";
+// import { DisplayTopThreeTasks } from "./helpers/DisplayTopThreeTasks";
 import { useState } from "react";
 import type { PriorityTag } from "../types";
 
-import { formatDate } from "./helpers/dateFunction";
-import { DisplayAllTasks } from "./helpers/DisplayAllTasks";
+// import { DisplayAllTasks } from "./helpers/DisplayAllTasks";
+import { TaskChips } from "./helpers/TaskChip";
 
 type FormProps = {
     colour: string;
@@ -24,20 +24,40 @@ export function Form(props: FormProps): JSX.Element
     const [description, setDescription] = useState("");
     const [priority, setPriority] = useState<PriorityTag>("urgent");
     const [showAll, setShowAll] = useState<boolean>(false)
+    const [prerequisites, setPrerequisites] = useState<string[]>([]);
     
-    function handleAdd() {
-        if (name.trim() !== "") 
-            {
-                props.onAddTask({ id: crypto.randomUUID(), name, priority: priority, deadlineDate: formatDate(dueDate), prerequisiteTasks: [], completed: false, description: description });
+    function handleAdd() 
+    {
+        const today = new Date().toLocaleDateString("en-CA"); // "YYYY-MM-DD"
+
+        if (name.trim() === "") 
+        {
+                return alert("Please enter a task name before adding.");
+        }
+        else if (dueDate && dueDate < today)        
+        {
+                return alert("Please enter a valid date for this task (This year onwards).");
+        }
+        else
+        {
+            
+                const deadlineDate = dueDate ? `${dueDate}T23:59:00` : undefined
+                props.onAddTask({ id: crypto.randomUUID(), name, priority: priority, deadlineDate: deadlineDate, prerequisiteTasks: prerequisites, completed: false, description: description });
                 setName("");
                 setDueDate("");
                 setDescription("");
                 setPriority("urgent");
+                setPrerequisites([]);
+
         }
-        else
-        {
-            return alert("Please enter a task name before adding.");
-        }
+    }
+
+
+    function handleTaskDependency(id:string) {
+        setPrerequisites(
+            prerequisites.includes(id) ? prerequisites.filter((p)=> p !== id) 
+            : [...prerequisites, id]
+        );
     }
     return (
         <div className="schedule-item-card" style={{ backgroundColor: `var(${props.colour})`, height: "40rem" }}>
@@ -72,7 +92,7 @@ export function Form(props: FormProps): JSX.Element
                         <p style={{fontFamily: "Space Mono", fontSize: "1.25rem", fontWeight: "bold"}}>By When?</p>
 
                         <div style={{display: "flex", alignItems: "center", flexDirection: "column", alignSelf: "center", gap: "0.5rem", fontFamily: "Space Mono", fontSize: "1rem", fontWeight: "bold"}}>
-                            <TextInputField placeholder="Nov 30" value={dueDate} onChange={setDueDate} />
+                            <TextInputField placeholder="Nov 30" value={dueDate} onChange={setDueDate} type="date" />
                         </div>
 
 
@@ -81,14 +101,14 @@ export function Form(props: FormProps): JSX.Element
                     <div style={{ width: "100%", position: "relative" }}>
                         <div className="row" style={{ justifyContent: "space-between", padding: "5px" }}>
                             <p style={{fontFamily: "Space Mono", fontSize: "1.25rem", fontWeight: "bold"}}>Needs First?</p>
-                            <Button text={showAll ? "Close" : "Load more"} className="chip" colour="--ink-colour" buttonColour="--white-colour" onClick={() => setShowAll(!showAll)} />
+                            <Button text={showAll ? "Close" : "Load more"} className="chip" colour="--ink-colour" buttonColour="--white-colour" style={{backgroundColor: 'transparent'}} onClick={() => setShowAll(!showAll)} />
                         </div>
 
-                        <DisplayTopThreeTasks tasks={props.schedule.slice(0, 3)} />
+                        <TaskChips tasks={props.schedule.slice(0, 3)} selectedIds={prerequisites} onToggle={handleTaskDependency} />
 
                         {showAll && (
                             <div className="overlay">
-                                <DisplayAllTasks tasks={props.schedule} />
+                                <TaskChips tasks={props.schedule} selectedIds={prerequisites} onToggle={handleTaskDependency} />
                             </div>
                         )}
                     </div>

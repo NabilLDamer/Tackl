@@ -41,7 +41,7 @@ export default function App()
                 <div className="schedule-item-card" style ={{backgroundColor: "var(--yellow-colour)", transform: "rotate(-5deg)", margin: "50px", width: "300px" }}>
                     <h1 className="schedule-title header" style={{ color: "var(--ink-colour)", fontSize: "2.5rem", width: "25%", padding: "0px", gap: "0rem", margin: "0px" }}>TACKL</h1>
                 </div>
-                <h2 className="header">Your to-do list, but it knows that you cannot wear clothes before you wake up.</h2>
+                <h2 className="header">A scheduler that knows you can't get dressed before you wake up.</h2>
             
             </div>
 

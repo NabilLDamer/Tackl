@@ -2,7 +2,7 @@ import { buildSchedule } from "./scheduler";
 import {sampleTasksArray} from "./sampleTasks";
 // import {sampleTasksArray2} from "./sampleTasks";
 import {ScheduleDisplay} from "./components/ScheduleList";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Task } from "./types";
 
 import "./App.css";
@@ -15,11 +15,21 @@ console.log(sampleTasksArray)
 
 console.log("Built schedule")
 
+const STORAGE_KEY = "tackl-tasks";
+
+function loadTasksFromLocalStorage(): Task[] {
+    const storedTasks = localStorage.getItem(STORAGE_KEY);
+    return storedTasks ? JSON.parse(storedTasks) : sampleTasksArray;
+}
 
 export default function App()
 {    
-    const [tasks, setTasks] = useState<Task[]>(sampleTasksArray);
+    const [tasks, setTasks] = useState<Task[]>(loadTasksFromLocalStorage());
     const schedule= buildSchedule(tasks);
+
+    useEffect(()=> {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+    }, [tasks]);
 
     function handleAddTask(newTask: Task) {
         setTasks([...tasks, newTask]);

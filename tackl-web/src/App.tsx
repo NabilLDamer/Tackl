@@ -8,7 +8,8 @@ import type { Task } from "./types";
 import "./App.css";
 // import { Card } from "./components/helpers/Card";
 import { Form } from "./components/Form";
-import { Card } from "./components/helpers/Card";
+// import { Card } from "./components/helpers/Card";
+import { PeeledOff } from "./components/helpers/PeeledOff";
 
 console.log("Vite");
 console.log(sampleTasksArray)
@@ -26,6 +27,7 @@ export default function App()
 {    
     const [tasks, setTasks] = useState<Task[]>(loadTasksFromLocalStorage());
     const schedule= buildSchedule(tasks);
+    const peeled = tasks.filter((t) => t.completed);
 
     useEffect(()=> {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
@@ -43,6 +45,11 @@ export default function App()
     function handleDelete(id:string)
     {
         setTasks(tasks.filter((t) => t.id !== id));
+    }
+
+    function handlePutBack(id:string)
+    {
+        setTasks(tasks.map((t)=> (t.id === id ? { ...t, completed: false } : t)));
     }
 
     return (
@@ -72,7 +79,7 @@ export default function App()
                     <Form colour="--mint-colour" schedule={schedule} onAddTask={handleAddTask}/>
                     
 
-                    <Card text="Peeled Off" colour="--white-colour" />
+                    <PeeledOff tasks={peeled} onPutBack={handlePutBack} />
                 </aside>
                 
             </main>
